@@ -117,66 +117,9 @@ PYTHONPATH="." python3 train/train_joint.py --config configs/joint_finetune.yaml
 - Metrics for both SR (PSNR, SSIM) and detection (mAP, precision, recall)
 
 # Run training
+```
 PYTHONPATH="." python3 train/train_sr.py --config configs/sr_pretrain.yaml
 ```
-
-## Project Structure
-
-```
-.
-├── eval/
-│   ├── eval_combined.py         # Main evaluation script (SR + detection)
-│   └── eval_detection.ipynb     # Reference notebook for detection pipeline
-├── train/
-│   ├── train_sr.py              # SR-only training
-│   ├── train_joint.py           # Joint SR + detection training
-│   └── train_joint_continous.py # Continuous joint training
-├── sr_model/
-│   ├── swinir.py                # SwinIR architecture
-│   └── transformer_sr.py        # Transformer-based SR model
-├── detector/
-│   ├── yolo_wrapper.py          # YOLO model wrapper
-│   └── YOLO_Finetune_V4/        # YOLO training utilities
-├── datasets/
-│   └── paired_dataset.py        # PyTorch dataset for SR + detection
-├── degradation/
-│   ├── HRtoLR.py                # Image degradation module
-│   └── naip_degradation.py      # NAIP-specific degradation
-├── configs/
-│   ├── sr_pretrain.yaml         # SR pretraining config
-│   ├── joint_finetune.yaml      # Joint training config
-│   └── *.yaml                   # Other training configurations
-├── data/
-│   ├── images/                  # Training/val images
-│   ├── labels/                  # YOLO format labels
-│   ├── test_dataset/            # Test images for eval_combined.py
-│   └── checkpoints/             # Pretrained models
-└── utils/
-    ├── config.py                # Configuration loading
-    ├── metrics.py               # Evaluation metrics
-    └── labels.py                # YOLO label utilities
-```
-
-## Troubleshooting
-
-
-### Issue: "ModuleNotFoundError: No module named 'sr_model'"
-**Solution**: Set PYTHONPATH before running:
-```bash
-PYTHONPATH="." python3 eval/eval_combined.py ...
-```
-
-### Issue: "No images found in data/images/train"
-**Solution**: Create training data structure or use dummy data (see "Training from Dummy Data" section)
-
-### Issue: Out of memory during training
-**Solution**: Reduce batch_size in config YAML or use `crop_lr_size` parameter
-
-## Performance
-
-- **Inference Time**: ~20-30 sec/image on CPU (M-series Mac), ~5 sec/image on GPU
-- **Super-Resolution**: 4x upscaling (e.g., 256×256 → 1024×1024)
-- **Detection**: SAHI sliced inference with 256×256 patches, 20% overlap
 
 ## Citation
 
@@ -192,4 +135,4 @@ See LICENSE file for details.
 
 ## Contact
 
-For questions or issues, please contact the thesis author.
+For questions or issues, please contact mkatam@asu.edu .
