@@ -135,4 +135,4 @@ See LICENSE file for details.
 
 ## Contact
 
-For questions or issues, please contact mkatam@asu.edu .
+For pretrained_weights, any questions or issues, please contact mkatam@asu.edu .
