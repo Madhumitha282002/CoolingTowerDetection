@@ -116,31 +116,6 @@ PYTHONPATH="." python3 train/train_joint.py --config configs/joint_finetune.yaml
 - Combined checkpoints with both SR and YOLO weights
 - Metrics for both SR (PSNR, SSIM) and detection (mAP, precision, recall)
 
-### Training from Dummy Data (Testing)
-
-To verify the training pipeline works before using real data:
-
-```bash
-# Create 5 dummy images in train/val splits
-python3 << 'EOF'
-import os
-from PIL import Image
-import numpy as np
-
-for split in ['train', 'val']:
-    for dir_type in ['images', 'labels']:
-        os.makedirs(f"data/{dir_type}/{split}", exist_ok=True)
-    
-    for i in range(5):
-        # Create random image
-        img = Image.fromarray(np.random.randint(0, 256, (48, 48, 3), dtype=np.uint8))
-        img.save(f"data/images/{split}/test_{i:03d}.png")
-        
-        # Create dummy label
-        with open(f"data/labels/{split}/test_{i:03d}.txt", 'w') as f:
-            f.write("0 0.5 0.5 0.3 0.3\n")
-EOF
-
 # Run training
 PYTHONPATH="." python3 train/train_sr.py --config configs/sr_pretrain.yaml
 ```
@@ -182,45 +157,8 @@ PYTHONPATH="." python3 train/train_sr.py --config configs/sr_pretrain.yaml
     └── labels.py                # YOLO label utilities
 ```
 
-## Configuration Files
-
-All training uses YAML configs with these sections:
-
-```yaml
-# Example structure
-epochs: 100
-batch_size: 16
-num_workers: 4
-device: cuda  # or cpu
-
-optimization:
-  optimizer: adamw
-  lr: 1e-4
-  weight_decay: 1e-4
-
-scheduler:
-  type: cosine
-  warmup_epochs: 5
-  min_lr: 1e-6
-
-sr_arch:
-  type: swinir
-  upscale: 4
-  img_size: 48
-  window_size: 8
-  depths: [6, 6, 6, 6, 6, 6]
-  num_heads: [6, 6, 6, 6, 6, 6]
-
-sr_loss: l1  # or perceptual, charbonnier
-```
-
 ## Troubleshooting
 
-### Issue: "ModuleNotFoundError: No module named 'sahi'"
-**Solution**: Make sure you've installed all dependencies:
-```bash
-pip install -r requirements.txt
-```
 
 ### Issue: "ModuleNotFoundError: No module named 'sr_model'"
 **Solution**: Set PYTHONPATH before running:
