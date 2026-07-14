@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Training Config Validation API
+  version: 0.1.0
+  description: API contract for validating and resolving training configurations.
+servers:
+  - url: http://localhost:8000
+paths:
+  /configs/validate:
+    post:
+      summary: Validate a training configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConfigPayload"
+      responses:
+        "200":
+          description: Validation results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationResult"
+  /configs/resolve:
+    post:
+      summary: Resolve defaults and return a normalized configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConfigPayload"
+      responses:
+        "200":
+          description: Resolved configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResolvedConfigResult"
+components:
+  schemas:
+    ConfigPayload:
+      type: object
+      properties:
+        config:
+          type: object
+          description: Parsed config object (from YAML or JSON).
+        source_path:
+          type: string
+          description: Optional path to the config file.
+      required: [config]
+    ValidationError:
+      type: object
+      properties:
+        path:
+          type: string
+          description: Dotted path to the failing field.
+        message:
+          type: string
+      required: [path, message]
+    ValidationResult:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationError"
+      required: [valid, errors]
+    ResolvedConfigResult:
+      type: object
+      properties:
+        resolved_config:
+          type: object
+        warnings:
+          type: array
+          items:
+            type: string
+      required: [resolved_config]

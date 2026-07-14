@@ -1,0 +1,94 @@
+# Operating System
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# Generated outputs and logs
+Output/
+runs/
+lightning_logs/
+wandb/
+.wandb/
+
+# Model weights (large files - adjust if you want to commit specific models)
+*.pt
+*.pth
+*.ckpt
+*.weights
+*.h5
+
+# Data files (adjust based on your needs)
+datasets/data/
+*.csv
+*.feather
+*.parquet
+*.zip
+*.tar.gz
+
+# System
+*.log
+*.pot
+.env
+.env.local
+.env.*.local
+
+# IDE-specific
+.history/
+.vscode-server/
+
+# Mac specific
+.AppleDouble
+.LSOverride

@@ -1,0 +1,113 @@
+# Example experiment config
+experiment_id: example-run-0001
+seed: 42
+dataset_hash: "sha256:REPLACE_WITH_DATASET_HASH"
+dataset: path/to/dataset
+degradation:
+  method: naip
+  params:
+    jp2_prob: 1.0
+    jp2_force_proxy: false
+    jp2_rate_range: [0.25, 1.0]
+    jp2_proxy_strength_range: [0.2, 0.7]
+    blur_prob: 0.9
+    sigma_range: [0.1, 2.0]
+    noise_types: ["gaussian"]
+    gaussian_std_range: [0.0, 5.0]
+loss_weights:
+  sr_l1: 1.0
+  perceptual: 0.1
+  adversarial: 0.0
+  detection: 1.0
+baselines:
+  - lr
+  - bicubic_x4
+  - sr_x4
+  - hr
+logging:
+  tool: wandb
+  project: cooling-towers-sr-detect
+  entity: your-entity
+environment:
+  requirements: requirements.txt
+  python_version: 3.10
+
+output_dir: logs
+log_dir: logs
+
+validation:
+  val_split: val
+  eval_every_n_epochs: 1
+  save_every_n_epochs: 5
+  eval_on_start: false
+  eval_on_end: true
+  early_stopping:
+    enabled: false
+    metric: map_50_95
+    patience: 10
+    min_delta: 0.0
+
+metrics:
+  sr_metrics: [psnr, ssim]
+  det_metrics: [map_50, map_50_95]
+
+checkpoint:
+  save_last: true
+  save_best: true
+  save_every_n_epochs: 5
+  best_metric: map_50_95
+  checkpoint_dir: logs
+
+tracking:
+  enabled: false
+  project: cooling-towers-sr-detect
+  run_name: example-run-0001
+
+optimization:
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  clip_grad_norm: 1.0
+
+scheduler:
+  type: cosine
+  warmup_epochs: 5
+  step_size: 30
+  gamma: 0.1
+  plateau_patience: 10
+  plateau_factor: 0.1
+
+dataloader:
+  num_workers: 4
+  pin_memory: true
+  prefetch_factor: 2
+  persistent_workers: true
+
+detection:
+  num_classes: 1
+  class_names: [tower]
+  input_size: 640
+  augmentations:
+    mosaic: true
+    mixup: false
+    hsv: true
+    scale: true
+    flip: true
+  model_yaml: null
+  anchors: null
+
+joint_training:
+  freeze_sr: false
+  freeze_det: false
+  warmup_mode: plateau
+  sr_only_warmup_epochs: 0
+  sr_loss: l1
+  detection_target: sr_output
+
+sr_plateau:
+  sr_plateau_patience: 100
+  sr_plateau_delta: 1.0e-4
+
+lr_size: [256, 256]

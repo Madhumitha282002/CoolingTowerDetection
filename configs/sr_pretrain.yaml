@@ -1,0 +1,101 @@
+experiment_id: sr_pretrain_example
+seed: 42
+dataset: data
+split: train
+batch_size: 2
+lr: 1e-4
+epochs: 1
+amp: false
+# SR model params
+sr_model:
+  in_ch: 3
+  embed_dim: 64
+  depth: 4
+  num_heads: 4
+  window_size: 8
+  scale: 4
+# Oversampling positives (target 40%)
+oversample_pos: true
+pos_fraction: 0.4
+pos_weight: 1.0
+neg_weight: 1.0
+# For smoke tests / CI, use a small LR crop (W,H) to reduce memory during training
+crop_lr_size: [64, 64]
+
+output_dir: logs
+log_dir: logs
+
+validation:
+  val_split: val
+  eval_every_n_epochs: 1
+  save_every_n_epochs: 1
+  eval_on_start: false
+  eval_on_end: true
+  early_stopping:
+    enabled: false
+    metric: psnr
+    patience: 10
+    min_delta: 0.0
+
+metrics:
+  sr_metrics: [psnr, ssim]
+  det_metrics: []
+
+checkpoint:
+  save_last: true
+  save_best: true
+  save_every_n_epochs: 1
+  best_metric: psnr
+  checkpoint_dir: logs
+
+tracking:
+  enabled: false
+  project: cooling-towers
+  run_name: sr-pretrain-example
+
+optimization:
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  clip_grad_norm: 1.0
+
+scheduler:
+  type: cosine
+  warmup_epochs: 5
+  step_size: 30
+  gamma: 0.1
+  plateau_patience: 10
+  plateau_factor: 0.1
+
+dataloader:
+  num_workers: 4
+  pin_memory: true
+  prefetch_factor: 2
+  persistent_workers: true
+
+detection:
+  num_classes: 1
+  class_names: [tower]
+  input_size: 640
+  augmentations:
+    mosaic: false
+    mixup: false
+    hsv: false
+    scale: false
+    flip: false
+  model_yaml: null
+  anchors: null
+
+joint_training:
+  freeze_sr: false
+  freeze_det: true
+  warmup_mode: plateau
+  sr_only_warmup_epochs: 0
+  sr_loss: l1
+  detection_target: sr_output
+
+sr_plateau:
+  sr_plateau_patience: 100
+  sr_plateau_delta: 1.0e-4

@@ -1,0 +1,14 @@
+# Minimal requirements for running CI smoke tests and local development
+pyyaml
+Pillow
+numpy
+pytest
+# CPU builds of torch / torchvision recommended for CI smoke tests; install appropriate CUDA builds on self-hosted runners
+torch
+torchvision
+# Progress bar
+tqdm
+# Optional: install ultralytics on machines that will run full detector training
+ultralytics==8.3.0
+# Sliced-Aided Hyper Inference for detection
+sahi==0.12.1

@@ -1,0 +1,119 @@
+experiment_id: joint_finetune_dummy_cpu
+seed: 42
+dataset: data/dummy
+split: train
+batch_size: 1
+lr: 1e-5
+epochs: 2
+amp: false
+w_sr: 1.0
+w_det: 0.01
+yolo_model: null
+sr_checkpoint: 001_classicalSR_DIV2K_s48w8_SwinIR-M_x4.pth
+# SR model params
+sr_arch: swinir
+sr_model:
+  img_size: 48
+  patch_size: 1
+  in_chans: 3
+  embed_dim: 180
+  depths: [6, 6, 6, 6, 6, 6]
+  num_heads: [6, 6, 6, 6, 6, 6]
+  window_size: 8
+  mlp_ratio: 2.0
+  qkv_bias: true
+  drop_rate: 0.0
+  attn_drop_rate: 0.0
+  drop_path_rate: 0.0
+  img_range: 1.0
+  upscale: 4
+  upsampler: pixelshuffle
+  resi_connection: 1conv
+# YOLO params (placeholder for future extensions)
+yolo_params: {}
+# Oversampling positives (target 40%)
+oversample_pos: false
+pos_fraction: null
+pos_weight: 1.0
+neg_weight: 1.0
+# For smoke tests / CI, use a small LR crop (W,H) to reduce memory during training
+crop_lr_size: [256, 256]
+grad_accum_steps: 1
+
+output_dir: logs
+log_dir: logs
+
+validation:
+  val_split: val
+  eval_every_n_epochs: 1
+  save_every_n_epochs: 1
+  eval_on_start: false
+  eval_on_end: false
+  early_stopping:
+    enabled: false
+    metric: map_50_95
+    patience: 10
+    min_delta: 0.0
+
+metrics:
+  sr_metrics: []
+  det_metrics: []
+
+checkpoint:
+  save_last: false
+  save_best: false
+  save_every_n_epochs: 1
+  best_metric: map_50_95
+  checkpoint_dir: logs
+
+tracking:
+  enabled: false
+  project: SR+YOLO
+  run_name: joint-finetune-dummy-cpu
+
+optimization:
+  optimizer: adamw
+  lr: 1.0e-5
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  clip_grad_norm: 1.0
+
+scheduler:
+  type: cosine
+  warmup_epochs: 0
+  step_size: 30
+  gamma: 0.1
+  plateau_patience: 10
+  plateau_factor: 0.1
+
+dataloader:
+  num_workers: 0
+  pin_memory: false
+  prefetch_factor: 2
+  persistent_workers: false
+
+detection:
+  num_classes: 2
+  class_names: ["Not Cooling Tower", "Cooling Tower"]
+  input_size: 1024
+  augmentations:
+    mosaic: false
+    mixup: false
+    hsv: false
+    scale: false
+    flip: false
+  model_yaml: yolo26m.pt
+  anchors: null
+
+joint_training:
+  freeze_sr: false
+  freeze_det: false
+  warmup_mode: plateau
+  sr_only_warmup_epochs: 0
+  sr_loss: l1
+  detection_target: sr_output
+
+sr_plateau:
+  sr_plateau_patience: 5
+  sr_plateau_delta: 1.0e-4

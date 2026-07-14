@@ -1,0 +1,12 @@
+# GPU-specific (example pinned packages). Install with the appropriate PyTorch CUDA index URL.
+# Example for CUDA 11.8 (adjust to your local CUDA):
+# pip install --index-url https://download.pytorch.org/whl/cu118 -r requirements-gpu.txt
+# Pin major.minor to allow patch updates if desired.
+torch==2.1.0+cu118
+torchvision==0.16.0+cu118
+# Optional: ultralytics for real detector training
+ultralytics==8.3.0
+# safetensors, timm, einops useful for SR workloads
+safetensors>=0.3.0,<0.5.0
+timm>=0.9.0,<1.0.0
+einops>=0.6.0,<0.7.0
